@@ -1,4 +1,6 @@
-from django.http import HttpResponse
+from django.shortcuts import render
+from .models import Post
 
 def home(request):
-    return HttpResponse('Hello, Django!')
+    posts = Post.objects.order_by('-created_at')
+    return render(request, 'blog/home.html',{'posts':posts})
